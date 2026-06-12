@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTech Sustentável - Agrinho 2026</title>
+    <style>
+        /* CSS Integrado para facilitar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f9f4;
+            color: #333;
+        }
+        header {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        h2 { color: #1b5e20; }
+        label { display: block; margin-top: 1rem; font-weight: bold; }
+        input, select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+        button:hover { background-color: #1b5e20; }
+        #resultado {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #2e7d32;
+            color: white;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AgroTech Sustentável</h1>
+        <p>Equilíbrio entre produção e meio ambiente - Concurso Agrinho 2026</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>O Projeto</h2>
+            <p>Nossa plataforma ajuda o pequeno agricultor paranaense a calcular o uso ideal de água na irrigação, evitando o desperdício dos recursos hídricos e protegendo o solo para as futuras gerações.</p>
+        </section>
+
+        <section class="card">
+            <h2>Calculadora de Irrigação Inteligente</h2>
+            <p>Preencha os dados abaixo para saber a quantidade recomendada de água:</p>
+            
+            <label for="cultura">Tipo de Cultura:</label>
+            <select id="cultura">
+                <option value="milho">Milho</option>
+                <option value="soja">Soja</option>
+                <option value="hortalicas">Hortaliças</option>
+            </select>
+
+            <label for="area">Área da Plantação (em metros quadrados):</label>
+            <input type="number" id="area" placeholder="Ex: 500" min="1">
+
+            <button onclick="calcularIrrigacao()">Calcular Gasto Sustentável</button>
+
+            <div id="resultado"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Colégio Estadual do Paraná - Projeto Agrinho</p>
+    </footer>
+
+    <script>
+        // JavaScript para a lógica do site
+        function calcularIrrigacao() {
+            const cultura = document.getElementById('cultura').value;
+            const area = parseFloat(document.getElementById('area').value);
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (!area || area <= 0) {
+                alert('Por favor, insira uma área válida.');
+                return;
+            }
+
+            let litrosPorM2 = 0;
+            if (cultura === 'milho') litrosPorM2 = 5;
+            if (cultura === 'soja') litrosPorM2 = 6;
+            if (cultura === 'hortalicas') litrosPorM2 = 4;
+
+            const totalAgua = area * litrosPorM2;
+
+            resultadoDiv.style.display = 'block';
+            resultadoDiv.innerHTML = `
+                <h3>Resultado do Planejamento:</h3>
+                <p>Para uma área de <strong>${area} m²</strong> de <strong>${cultura}</strong>, o consumo ideal é de aproximadamente <strong>${totalAgua} litros</strong> de água por dia.</p>
+                <p><em>Dica Sustentável: Prefira irrigar no início da manhã ou fim da tarde para evitar a evaporação rápida da água!</em></p>
+            `;
+        }
+    </script>
+</body>
+</html>
